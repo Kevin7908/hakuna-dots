@@ -1,0 +1,42 @@
+// The top bar of one screen: workspaces, island and modules grouped in the
+// middle, each in its own capsule.
+import QtQuick
+import Quickshell
+
+import "../theme"
+import "./modules"
+
+PanelWindow {
+    id: root
+
+    anchors {
+        top: true
+        left: true
+        right: true
+    }
+    implicitHeight: Theme.barHeight
+    exclusiveZone: Theme.barHeight
+    color: "transparent"
+
+    Row {
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottom: parent.bottom
+        spacing: Theme.capsuleSpacing
+
+        Capsule {
+            padding: 10
+            Workspaces { screen: root.screen }
+        }
+
+        Island {}
+
+        Capsule {
+            Tray {}
+            PowerProfile {}
+            Network {}
+            Bluetooth {}
+            Volume {}
+            Battery {}
+        }
+    }
+}

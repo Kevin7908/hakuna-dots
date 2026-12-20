@@ -20,6 +20,8 @@ PACMAN_PKGS=(
     hyprland stow git
     # Apps
     kitty rofi neovim btop cava dolphin
+    # Shell (bar, dynamic island and panels)
+    quickshell
     # Wallpaper
     awww
     # Bar helpers and controls
