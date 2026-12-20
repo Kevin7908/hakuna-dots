@@ -25,7 +25,7 @@ Rectangle {
     readonly property real compactWidth: timeText.implicitWidth + 2 * root.padding
     readonly property real fullWidth: root.compactWidth + root.gap + dateText.implicitWidth
 
-    // Animated by the transitions below, not bound directly.
+    // Driven by openAnimation / closeAnimation below.
     property real islandWidth: root.compactWidth
     property real dateOpacity: 0
 
@@ -37,48 +37,44 @@ Rectangle {
     border.width: 1
     clip: true
 
-    states: State {
-        name: "open"
-        when: hover.hovered
+    // Two explicit sequences instead of states and transitions: each one
+    // starts from wherever the other left off, so a quick in-and-out of the
+    // pointer never shows the date before the capsule is wide.
+    SequentialAnimation {
+        id: openAnimation
 
-        PropertyChanges {
-            root.islandWidth: root.fullWidth
-            root.dateOpacity: 1
+        NumberAnimation {
+            target: root
+            property: "islandWidth"
+            to: root.fullWidth
+            duration: Theme.durationMedium
+            easing.type: Theme.easing
+        }
+        NumberAnimation {
+            target: root
+            property: "dateOpacity"
+            to: 1
+            duration: Theme.durationFast
         }
     }
 
-    transitions: [
-        Transition {
-            to: "open"
+    SequentialAnimation {
+        id: closeAnimation
 
-            SequentialAnimation {
-                NumberAnimation {
-                    property: "islandWidth"
-                    duration: Theme.durationMedium
-                    easing.type: Theme.easing
-                }
-                NumberAnimation {
-                    property: "dateOpacity"
-                    duration: Theme.durationFast
-                }
-            }
-        },
-        Transition {
-            from: "open"
-
-            SequentialAnimation {
-                NumberAnimation {
-                    property: "dateOpacity"
-                    duration: 100
-                }
-                NumberAnimation {
-                    property: "islandWidth"
-                    duration: Theme.durationMedium
-                    easing.type: Theme.easing
-                }
-            }
+        NumberAnimation {
+            target: root
+            property: "dateOpacity"
+            to: 0
+            duration: 100
         }
-    ]
+        NumberAnimation {
+            target: root
+            property: "islandWidth"
+            to: root.compactWidth
+            duration: Theme.durationMedium
+            easing.type: Theme.easing
+        }
+    }
 
     SystemClock {
         id: clock
@@ -87,7 +83,15 @@ Rectangle {
     }
 
     HoverHandler {
-        id: hover
+        onHoveredChanged: {
+            if (hovered) {
+                closeAnimation.stop()
+                openAnimation.start()
+            } else {
+                openAnimation.stop()
+                closeAnimation.start()
+            }
+        }
     }
 
     // The time keeps its place at the left padding, so it sits centred while
