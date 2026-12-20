@@ -12,7 +12,7 @@ Its palette comes from them: ink black, ginger orange, cream and the yellow-gree
 | Role | Program |
 |---|---|
 | Window manager | [Hyprland](https://hypr.land) (Lua config, scrolling layout) |
-| Bar | [Waybar](https://github.com/Alexays/Waybar) |
+| Bar | [Quickshell](https://quickshell.org) (own config, layout inspired by [impasto](https://github.com/andreumassanet/impasto)) |
 | Launcher and menus | [rofi](https://github.com/davatorium/rofi) |
 | Terminal | [kitty](https://sw.kovidgoyal.net/kitty/) |
 | Editor | [Neovim](https://neovim.io) (built by hand, `vim.pack`) |
@@ -31,6 +31,7 @@ hakuna-dots/
 └── home/
     ├── .config/
     │   ├── hypr/               # hyprland.lua, modules/*.lua, local.lua.example
+    │   ├── quickshell/         # shell.qml, theme/, bar/ (workspaces, island, modules)
     │   ├── waybar/             # config.jsonc, style.css, scripts/
     │   ├── rofi/
     │   ├── kitty/
@@ -79,7 +80,8 @@ See [`local.lua.example`](home/.config/hypr/local.lua.example).
 | `SUPER + G` | App launcher (rofi) |
 | `SUPER + E` | File manager |
 | `SUPER + V` | Toggle floating |
-| `SUPER + B` | Show / hide Waybar |
+| `SUPER + B` | Show / hide the bar |
+| `SUPER + R` | Restart the bar (Quickshell) |
 | `SUPER + ←/→/↑/↓` | Move focus |
 | `SUPER + ALT + 1` / `2` | Column: full / half width |
 | `SUPER + ALT + C` | Column: cycle preset widths |
@@ -92,7 +94,7 @@ See [`local.lua.example`](home/.config/hypr/local.lua.example).
 ## Roadmap
 
 - [ ] Hakuna palette (from the cats photo) applied everywhere
-- [ ] Minimal Waybar with an "island" in the center
+- [x] Quickshell bar with an "island" in the center
 - [ ] Wallpaper-based colors with wallust
 - [ ] Translucent kitty
 - [ ] Neovim as a full IDE (in progress, stage by stage)

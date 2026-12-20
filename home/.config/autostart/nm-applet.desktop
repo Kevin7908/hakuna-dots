@@ -1,0 +1,6 @@
+# Disables the system-wide nm-applet autostart (/etc/xdg/autostart):
+# the Quickshell bar already shows the network and opens the Wi-Fi menu.
+[Desktop Entry]
+Type=Application
+Name=Network
+Hidden=true

@@ -21,8 +21,8 @@ local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("~/.config/waybar/scripts/launch.sh"))
-hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("pkill -SIGUSR1 -x waybar"), { description = "Waybar: toggle visibility" })
+hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("pkill -x qs; qs -n -d"), { description = "Quickshell: restart the shell" })
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("qs ipc call bar toggle"), { description = "Quickshell: show / hide the bar" })
 hl.bind(mainMod .. " + G", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 
@@ -39,13 +39,6 @@ local layoutMsg = hl.dsp.layout
 hl.bind(mainMod .. " + ALT + 1", layoutMsg("colresize 1.0"),   { description = "Column: full width" })
 hl.bind(mainMod .. " + ALT + 2", layoutMsg("colresize 0.5"),   { description = "Column: half width" })
 hl.bind(mainMod .. " + ALT + C", layoutMsg("colresize +conf"), { description = "Column: cycle explicit_column_widths" })
-
--- Refresh the Caps Lock / Num Lock labels in Waybar (custom modules with "signal": 8)
--- non_consuming: the key keeps working; release: run after the state changes;
--- ignore_mods: lock keys are modifiers themselves, without it the bind never matches
-local refreshLocks = hl.dsp.exec_cmd("sleep 0.05; pkill -RTMIN+8 -x waybar")
-hl.bind("Caps_Lock", refreshLocks, { non_consuming = true, release = true, ignore_mods = true, description = "Waybar: refresh Caps Lock label" })
-hl.bind("Num_Lock",  refreshLocks, { non_consuming = true, release = true, ignore_mods = true, description = "Waybar: refresh Num Lock label" })
 
 -- Captura de un área seleccionada (se guarda en archivo y se copia al portapapeles)
 hl.bind("F6", hl.dsp.exec_cmd([[pgrep -x slurp || { area="$(slurp)" && mkdir -p ~/Pictures/Screenshots && grim -g "$area" - | tee ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png | wl-copy --type image/png; }]]))
