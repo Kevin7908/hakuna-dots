@@ -22,34 +22,51 @@ Its palette comes from them: ink black, ginger orange, cream and the yellow-gree
 
 ## Repository layout
 
-Each top-level folder is a [GNU Stow](https://www.gnu.org/software/stow/) package that mirrors `$HOME`:
+`home/` mirrors your `$HOME` and is linked into it with [GNU Stow](https://www.gnu.org/software/stow/),
+so you keep editing files in `~/.config` as usual and git sees every change.
 
 ```
 hakuna-dots/
-├── hypr/.config/hypr/       # hyprland.lua + modules/*.lua
-├── waybar/.config/waybar/   # config.jsonc, style.css, scripts/
-├── rofi/.config/rofi/
-├── kitty/.config/kitty/
-├── nvim/.config/nvim/
-├── btop/.config/btop/
-└── cava/.config/cava/
+├── install.sh                  # dependencies + backup + stow
+└── home/
+    ├── .config/
+    │   ├── hypr/               # hyprland.lua, modules/*.lua, local.lua.example
+    │   ├── waybar/             # config.jsonc, style.css, scripts/
+    │   ├── rofi/
+    │   ├── kitty/
+    │   ├── nvim/
+    │   ├── btop/
+    │   └── cava/
+    └── .local/bin/
+        └── askpass-rofi        # rofi password prompt for sudo -A and SSH
 ```
 
 ## Installation
 
-> ⚠️ Back up your own configs first. Stow refuses to overwrite existing files.
+Requires **Arch Linux** and an AUR helper (`yay` or `paru`) for `waybar-cava`.
 
 ```bash
-sudo pacman -S --needed git stow hyprland waybar rofi kitty neovim btop cava \
-    brightnessctl playerctl grim slurp wl-clipboard networkmanager power-profiles-daemon \
-    awww ttf-jetbrains-mono-nerd
-
 git clone https://github.com/Kevin7908/hakuna-dots.git ~/hakuna-dots
 cd ~/hakuna-dots
-stow -t ~ hypr waybar rofi kitty nvim btop cava   # or only the packages you want
+./install.sh --dry-run   # preview: shows every step without changing anything
+./install.sh
 ```
 
-To remove a package's links: `stow -D -t ~ <package>`.
+The installer:
+
+1. Installs the packages listed at the top of [`install.sh`](install.sh) (pacman + AUR).
+2. Moves any config it would replace to `~/.local/state/hakuna-dots/backups/<date>/`.
+3. Links `home/` into `$HOME` with Stow and creates `~/.config/hypr/local.lua`.
+
+Use `./install.sh --skip-packages` to only back up and link the configs.
+To unlink everything: `stow -D -t ~ home`.
+
+### Machine-specific settings
+
+The repo ships generic defaults: automatic monitor setup and the `us` keyboard layout.
+Your own monitor, keyboard layout and similar tweaks go in `~/.config/hypr/local.lua`.
+Git ignores that file, and Hyprland loads it last.
+See [`local.lua.example`](home/.config/hypr/local.lua.example).
 
 ## Keybindings
 
