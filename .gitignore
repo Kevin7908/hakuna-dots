@@ -7,9 +7,8 @@
 
 # Runtime files some apps write next to their config
 *.log
-btop/.config/btop/themes/
-nvim/.config/nvim/.netrwhist
+home/.config/btop/themes/
+home/.config/nvim/.netrwhist
 
-# Local-only overrides (machine-specific, never committed)
-*.local.lua
-*.local.conf
+# Machine-specific overrides (see home/.config/hypr/local.lua.example)
+home/.config/hypr/local.lua
