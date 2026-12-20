@@ -3,13 +3,9 @@
 ------------------
 
 -- See https://wiki.hypr.land/configuring/core/monitors/
-hl.monitor({
-    output   = "eDP-1",
-    mode     = "1920x1200@144",
-    position = "0x0",
-    scale    = "1.2",
-})
--- Any other monitor: preferred resolution, placed automatically
+-- Generic default: every monitor uses its preferred resolution, placed and
+-- scaled automatically. Put rules for your own screens in local.lua
+-- (see local.lua.example).
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
 -- Workspaces 1-10 are persistent and follow the connected monitor. They used to
 -- be pinned to DP-1: with only the laptop screen (eDP-1) connected, Hyprland had

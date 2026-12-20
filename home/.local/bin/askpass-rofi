@@ -1,0 +1,4 @@
+#!/bin/sh
+# Password prompt for `sudo -A` and SSH using rofi (hidden input).
+exec rofi -dmenu -password -p "${1:-Password}" -l 0 \
+  -theme-str 'listview { enabled: false; } window { width: 400px; }' < /dev/null

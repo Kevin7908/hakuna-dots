@@ -1,0 +1,22 @@
+-------------------------------------
+---- MACHINE-SPECIFIC OVERRIDES -----
+-------------------------------------
+
+-- Copy this file to ~/.config/hypr/local.lua and adapt it to your machine.
+-- local.lua is ignored by git and loaded last, so it wins over the modules.
+
+-- Monitor: run `hyprctl monitors` to see your outputs and modes.
+-- hl.monitor({
+--     output   = "eDP-1",
+--     mode     = "1920x1080@60",
+--     position = "0x0",
+--     scale    = "1",
+-- })
+
+-- Keyboard layout: us, latam, es, de, ...
+-- hl.config({ input = { kb_layout = "latam" } })
+
+-- SSH agent + rofi password prompt (needs `systemctl --user enable --now ssh-agent`)
+-- hl.env("SSH_AUTH_SOCK", os.getenv("XDG_RUNTIME_DIR") .. "/ssh-agent.socket")
+-- hl.env("SSH_ASKPASS", os.getenv("HOME") .. "/.local/bin/askpass-rofi")
+-- hl.env("SSH_ASKPASS_REQUIRE", "prefer")

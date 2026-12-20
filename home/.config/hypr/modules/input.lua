@@ -4,7 +4,7 @@
 
 hl.config({
     input = {
-		kb_layout  = "latam",
+        kb_layout  = "us", -- override it in local.lua
         -- kb_variant = "",
         -- kb_model   = "",
         -- kb_options = "",

@@ -23,7 +23,3 @@ hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 hl.env("QT_AUTO_SCREEN_SCALE_FACTOR", "1")
 hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
 
--- SSH: un solo agente y el diálogo de contraseña con rofi
-hl.env("SSH_AUTH_SOCK", os.getenv("XDG_RUNTIME_DIR") .. "/ssh-agent.socket")
-hl.env("SSH_ASKPASS", os.getenv("HOME") .. "/.local/bin/askpass-rofi")
-hl.env("SSH_ASKPASS_REQUIRE", "prefer")
