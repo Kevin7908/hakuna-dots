@@ -115,7 +115,8 @@ Rectangle {
         anchors.verticalCenter: parent.verticalCenter
         opacity: root.dateOpacity
         visible: opacity > 0
-        text: Qt.formatDate(clock.date, "ddd d MMM")
+        // Spanish, lower case, no abbreviation dots: "dom 20 dic".
+        text: Qt.locale("es_ES").toString(clock.date, "ddd d MMM").replace(/\./g, "").toLowerCase()
         color: Theme.accent
         font.family: Theme.fontFamily
         font.pixelSize: Theme.fontSize
