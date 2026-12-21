@@ -12,8 +12,8 @@ hl.config({
         border_size = 1,
 
         col = {
-            active_border   = { colors = {"rgba(33ccffee)"}},
-            inactive_border = "rgba(595959aa)",
+            active_border   = { colors = {"rgba(e07b39ff)"}}, -- Hakuna accent (ginger)
+            inactive_border = "rgba(2a2520ff)",              -- Hakuna rim
         },
 
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -40,8 +40,8 @@ hl.config({
 
         blur = {
             enabled   = true,
-            size      = 3,
-            passes    = 1,
+            size      = 6,  -- middle ground: design system says 8 (was 3)
+            passes    = 2,  -- middle ground: design system says 3 (was 1)
             vibrancy  = 0.1696,
         },
     },
