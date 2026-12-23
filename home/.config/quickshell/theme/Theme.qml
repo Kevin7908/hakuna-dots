@@ -1,5 +1,5 @@
 // Hakuna theme: colours, sizes and motion shared by every piece of the shell.
-// The palette comes from Zimba (ginger and cream) and Timón (black, with
+// The palette comes from Timón (ginger and cream) and Zimba (black, with
 // yellow-green eyes). Values follow the Hakuna design system; the names
 // under "Legacy names" keep the older modules working until they move over.
 pragma Singleton
@@ -8,8 +8,8 @@ import QtQuick
 import Quickshell
 
 Singleton {
-    // "zimba" or "timon": only changes the tint (glow of the open island).
-    property string theme: "zimba"
+    // "timon" or "zimba": only changes the tint (glow of the open island).
+    property string theme: "timon"
     property bool reduceMotion: false
 
     // ── Colours ─────────────────────────────────────────────────────────────
@@ -36,7 +36,7 @@ Singleton {
     readonly property color warningSoft: "#2b2211"
     readonly property color critical: "#e0533a"
     readonly property color criticalSoft: "#301813"
-    readonly property color tint: theme === "timon" ? "#5fa898" : "#d4a76a" // decoration only
+    readonly property color tint: theme === "zimba" ? "#5fa898" : "#d4a76a" // decoration only
 
     // ── Spacing and radii (logical px) ──────────────────────────────────────
     readonly property int space2: 2
