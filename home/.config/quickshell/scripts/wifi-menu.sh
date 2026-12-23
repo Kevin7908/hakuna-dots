@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 #
-# Wi-Fi menu for Waybar using rofi + NetworkManager (nmcli).
+# Wi-Fi menu using rofi + NetworkManager (nmcli).
 # Runs only while the menu is open: nothing stays in the background.
 #
-# Usage: wifi-menu.sh   (bound to on-click of the "network" module)
+# Usage: wifi-menu.sh   (click on the network icon of the bar)
 
 set -euo pipefail
 

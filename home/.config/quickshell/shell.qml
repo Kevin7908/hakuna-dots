@@ -8,7 +8,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-import "./bar"
+import qs.bar
 
 ShellRoot {
     id: root

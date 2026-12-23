@@ -5,7 +5,7 @@ import Quickshell
 import Quickshell.Services.SystemTray
 import Quickshell.Widgets
 
-import "../../theme"
+import qs.theme
 
 Row {
     id: root

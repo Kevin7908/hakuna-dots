@@ -3,8 +3,9 @@
 import QtQuick
 import Quickshell
 
-import "../theme"
-import "./modules"
+import qs.bar.modules
+import qs.components
+import qs.theme
 
 // qmllint disable uncreatable-type
 PanelWindow {
@@ -35,12 +36,12 @@ PanelWindow {
         Island {}
 
         Capsule {
-            Tray {}
-            PowerProfile {}
-            Network {}
-            Bluetooth {}
-            Volume {}
-            Battery {}
+            TrayModule {}
+            PowerProfileModule {}
+            NetworkModule {}
+            BluetoothModule {}
+            VolumeModule {}
+            BatteryModule {}
         }
     }
 }

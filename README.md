@@ -28,11 +28,12 @@ so you keep editing files in `~/.config` as usual and git sees every change.
 ```
 hakuna-dots/
 ├── install.sh                  # dependencies + backup + stow
+├── Makefile                    # make lint / make fmt (see Development)
+├── scripts/                    # repo tooling (not linked into $HOME)
 └── home/
     ├── .config/
     │   ├── hypr/               # hyprland.lua, modules/*.lua, local.lua.example
-    │   ├── quickshell/         # shell.qml, theme/, bar/ (workspaces, island, modules)
-    │   ├── waybar/             # config.jsonc, style.css, scripts/
+    │   ├── quickshell/         # shell.qml, theme/, services/, components/, bar/
     │   ├── rofi/
     │   ├── kitty/
     │   ├── nvim/
@@ -42,9 +43,23 @@ hakuna-dots/
         └── askpass-rofi        # rofi password prompt for sudo -A and SSH
 ```
 
+### Quickshell layout
+
+- `services/`: singletons that talk to the system (`NetworkState`, `Audio`,
+  `Battery`, `BluetoothState`, `PowerMode`). They hold state and actions; the
+  bar and the panels read them, so each piece of logic lives in one place.
+- `bar/` and its `modules/`: only drawing. A module picks an icon and colour
+  from a service and calls its actions on click.
+- `components/`: pieces reused by the bar and the panels (`Capsule`, ...).
+- `theme/Theme.qml`: colours, sizes and motion.
+
+Quickshell turns each folder into a module, so files import
+`qs.services`, `qs.theme`, ... instead of relative paths. Editing a singleton
+needs a restart (`SUPER + R`); other files reload on save.
+
 ## Installation
 
-Requires **Arch Linux** and an AUR helper (`yay` or `paru`) for `waybar-cava`.
+Requires **Arch Linux**.
 
 ```bash
 git clone https://github.com/Kevin7908/hakuna-dots.git ~/hakuna-dots
@@ -55,7 +70,7 @@ cd ~/hakuna-dots
 
 The installer:
 
-1. Installs the packages listed at the top of [`install.sh`](install.sh) (pacman + AUR).
+1. Installs the packages listed at the top of [`install.sh`](install.sh).
 2. Moves any config it would replace to `~/.local/state/hakuna-dots/backups/<date>/`.
 3. Links `home/` into `$HOME` with Stow and creates `~/.config/hypr/local.lua`.
 

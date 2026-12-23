@@ -1,7 +1,7 @@
 // Base for a bar module: an icon, an optional label, and mouse actions.
 import QtQuick
 
-import "../../theme"
+import qs.theme
 
 Item {
     id: root

@@ -7,7 +7,7 @@
 import QtQuick
 import Quickshell
 
-import "../theme"
+import qs.theme
 
 Rectangle {
     id: root

@@ -33,8 +33,8 @@ PACMAN_PKGS=(
     qt6ct ttf-jetbrains-mono-nerd
 )
 
-# AUR (Waybar built with the cava module; it replaces the regular waybar package)
-AUR_PKGS=(waybar-cava)
+# AUR (installed with yay or paru when there is anything listed)
+AUR_PKGS=()
 
 # ---------------------------------------------------------------------------
 
@@ -92,6 +92,8 @@ install_packages() {
     bold "1/3  Packages"
     info "Official repositories: ${PACMAN_PKGS[*]}"
     run sudo pacman -S --needed "${PACMAN_PKGS[@]}"
+
+    ((${#AUR_PKGS[@]})) || return 0
 
     local helper=""
     for candidate in yay paru; do

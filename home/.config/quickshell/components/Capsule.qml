@@ -1,7 +1,7 @@
 // A black pill that holds bar pieces in a row.
 import QtQuick
 
-import "../theme"
+import qs.theme
 
 Rectangle {
     id: root

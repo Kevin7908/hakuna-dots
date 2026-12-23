@@ -8,7 +8,7 @@ import Quickshell
 // qmllint disable import unresolved-type unqualified
 import Quickshell.Hyprland
 
-import "../theme"
+import qs.theme
 
 Row {
     id: root
