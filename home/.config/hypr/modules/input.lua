@@ -4,7 +4,7 @@
 
 hl.config({
     input = {
-        kb_layout  = "us", -- override it in local.lua
+        kb_layout = "us", -- override it in local.lua
         -- kb_variant = "",
         -- kb_model   = "",
         -- kb_options = "",
@@ -23,7 +23,5 @@ hl.config({
 hl.gesture({
     fingers = 3,
     direction = "horizontal",
-    action = "workspace"
+    action = "workspace",
 })
-
-

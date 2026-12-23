@@ -1,8 +1,7 @@
-
 -- See https://wiki.hypr.land/configuring/layouts/dwindle-layout/ for more
 hl.config({
     general = {
-        layout = "scrolling"
+        layout = "scrolling",
     },
     dwindle = {
         preserve_split = true, -- You probably want this

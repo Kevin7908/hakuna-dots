@@ -10,7 +10,7 @@ import "../../theme"
 Row {
     id: root
 
-    visible: SystemTray.items.values.length > 0
+    visible: SystemTray.items.values.length > 0 // qmllint disable missing-property
     spacing: 8
     height: Theme.capsuleHeight
 
@@ -35,8 +35,7 @@ Row {
                     if (event.button === Qt.MiddleButton)
                         item.secondaryActivate()
                     else if (event.button === Qt.RightButton || item.onlyMenu)
-                        item.display(QsWindow.window, trayIcon.mapToItem(null, 0, 0).x,
-                            Theme.barHeight)
+                        item.display(QsWindow.window, trayIcon.mapToItem(null, 0, 0).x, Theme.barHeight)
                     else
                         item.activate()
                 }

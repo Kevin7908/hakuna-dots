@@ -1,4 +1,4 @@
 #!/bin/bash
 
-pkill waybar 
+pkill waybar
 waybar &

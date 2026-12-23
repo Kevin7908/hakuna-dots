@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+#
+# Runs `make lint` before each commit. Enabled with `make hooks` or install.sh.
+# Skip it once with `git commit --no-verify`.
+
+set -euo pipefail
+
+missing=()
+for tool in make shellcheck shfmt stylua /usr/lib/qt6/bin/qmllint; do
+    command -v "$tool" > /dev/null || missing+=("$tool")
+done
+if ((${#missing[@]})); then
+    echo "pre-commit: lint skipped, missing ${missing[*]}" >&2
+    exit 0
+fi
+
+if ! make --no-print-directory lint; then
+    echo "pre-commit: lint failed. Fix it (\`make fmt\` handles formatting) or use --no-verify." >&2
+    exit 1
+fi

@@ -13,13 +13,16 @@ key=${1:?usage: lock-key.sh capslock|numlock}
 
 case "$key" in
     capslock) label="M" ;;
-    numlock)  label="N" ;;
-    *) echo "unknown key: $key" >&2; exit 1 ;;
+    numlock) label="N" ;;
+    *)
+        echo "unknown key: $key" >&2
+        exit 1
+        ;;
 esac
 
 # True if any keyboard has that LED on (input numbers change between boots)
 for led in /sys/class/leds/*::"$key"/brightness; do
-    if [[ -r "$led" && "$(<"$led")" -gt 0 ]]; then
+    if [[ -r "$led" && "$(< "$led")" -gt 0 ]]; then
         printf '{"text": "%s", "class": "on"}\n' "$label"
         exit 0
     fi

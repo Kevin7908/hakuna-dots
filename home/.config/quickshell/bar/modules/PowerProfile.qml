@@ -10,11 +10,12 @@ BarModule {
 
     readonly property int profile: PowerProfiles.profile
 
-    // Speedometer, scale, leaf.
-    icon: String.fromCodePoint(root.profile === PowerProfile.Performance ? 0xF04C5
-        : root.profile === PowerProfile.PowerSaver ? 0xF032A : 0xF05D1)
-    iconColor: root.profile === PowerProfile.Performance ? Theme.critical
-        : root.profile === PowerProfile.PowerSaver ? Theme.green : Theme.text
+    readonly property bool performance: root.profile === PowerProfile.Performance
+    readonly property bool saver: root.profile === PowerProfile.PowerSaver
+
+    // Speedometer, leaf, scale.
+    icon: String.fromCodePoint(root.performance ? 0xF04C5 : root.saver ? 0xF032A : 0xF05D1)
+    iconColor: root.performance ? Theme.critical : root.saver ? Theme.green : Theme.text
 
     onClicked: {
         if (root.profile === PowerProfile.PowerSaver)

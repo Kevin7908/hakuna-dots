@@ -10,8 +10,8 @@ hl.config({
 
 -- Rofi entra deslizándose desde abajo
 hl.layer_rule({
-    name      = "rofi-slide-up",
-    match     = { namespace = "^rofi$" },
+    name = "rofi-slide-up",
+    match = { namespace = "^rofi$" },
     animation = "slide bottom",
-    dim_around = true
+    dim_around = true,
 })

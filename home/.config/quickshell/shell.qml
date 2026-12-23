@@ -2,6 +2,8 @@
 // Layout inspired by impasto (github.com/andreumassanet/impasto), "grouped"
 // style: workspaces, island and modules together in the middle of the bar.
 
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import Quickshell
 import Quickshell.Io

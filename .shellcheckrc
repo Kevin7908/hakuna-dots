@@ -1,0 +1,4 @@
+# ShellCheck settings for every script in the repo.
+# Follow `source`d files and check the optional rules that catch real bugs.
+external-sources=true
+enable=check-unassigned-uppercase,require-double-brackets

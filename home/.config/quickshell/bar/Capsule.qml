@@ -18,7 +18,10 @@ Rectangle {
     border.width: 1
 
     Behavior on implicitWidth {
-        NumberAnimation { duration: Theme.durationMedium; easing.type: Theme.easing }
+        NumberAnimation {
+            duration: Theme.durationMedium
+            easing.type: Theme.easing
+        }
     }
 
     Row {

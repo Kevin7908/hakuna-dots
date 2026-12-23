@@ -15,15 +15,19 @@ BarModule {
     readonly property bool muted: root.ready && root.sink.audio.muted
     // USB headsets report themselves as a headset or headphone form factor.
     readonly property bool headphones: {
-        const formFactor = root.sink?.properties?.["device.form-factor"] ?? ""
+        const formFactor = root.sink?.properties["device.form-factor"] ?? ""
         return formFactor === "headset" || formFactor === "headphone"
     }
 
     visible: root.ready
-    icon: String.fromCodePoint(root.muted ? 0xF0581
-        : root.headphones ? 0xF02CB
-        : root.volume < 34 ? 0xF057F
-        : root.volume < 67 ? 0xF0580 : 0xF057E)
+    icon: {
+        if (root.muted)
+            return String.fromCodePoint(0xF0581)
+        if (root.headphones)
+            return String.fromCodePoint(0xF02CB)
+        // volume_low, volume_medium, volume_high
+        return String.fromCodePoint(root.volume < 34 ? 0xF057F : root.volume < 67 ? 0xF0580 : 0xF057E)
+    }
     iconColor: root.muted ? Theme.textMuted : Theme.text
     label: root.muted ? "" : `${root.volume}%`
 

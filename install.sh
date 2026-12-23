@@ -38,10 +38,13 @@ AUR_PKGS=(waybar-cava)
 
 # ---------------------------------------------------------------------------
 
-bold()  { printf '\033[1m%s\033[0m\n' "$*"; }
-info()  { printf '\033[38;5;208m::\033[0m %s\n' "$*"; }
-warn()  { printf '\033[33m!!\033[0m %s\n' "$*" >&2; }
-die()   { printf '\033[31mxx\033[0m %s\n' "$*" >&2; exit 1; }
+bold() { printf '\033[1m%s\033[0m\n' "$*"; }
+info() { printf '\033[38;5;208m::\033[0m %s\n' "$*"; }
+warn() { printf '\033[33m!!\033[0m %s\n' "$*" >&2; }
+die() {
+    printf '\033[31mxx\033[0m %s\n' "$*" >&2
+    exit 1
+}
 
 # Print the command; run it only when not in dry-run mode
 run() {
@@ -53,7 +56,7 @@ run() {
 }
 
 usage() {
-    cat <<EOF
+    cat << EOF
 hakuna-dots installer
 
   --dry-run         Show what would happen without changing anything
@@ -65,17 +68,23 @@ EOF
 parse_args() {
     while [[ $# -gt 0 ]]; do
         case "$1" in
-            --dry-run)       DRY_RUN=true ;;
+            --dry-run) DRY_RUN=true ;;
             --skip-packages) SKIP_PACKAGES=true ;;
-            -h|--help)       usage; exit 0 ;;
-            *)               usage; die "Unknown option: $1" ;;
+            -h | --help)
+                usage
+                exit 0
+                ;;
+            *)
+                usage
+                die "Unknown option: $1"
+                ;;
         esac
         shift
     done
 }
 
 check_system() {
-    command -v pacman >/dev/null || die "This installer is for Arch Linux (pacman not found)."
+    command -v pacman > /dev/null || die "This installer is for Arch Linux (pacman not found)."
     [[ $EUID -ne 0 ]] || die "Run it as your normal user, not as root."
 }
 
@@ -86,7 +95,10 @@ install_packages() {
 
     local helper=""
     for candidate in yay paru; do
-        if command -v "$candidate" >/dev/null; then helper="$candidate"; break; fi
+        if command -v "$candidate" > /dev/null; then
+            helper="$candidate"
+            break
+        fi
     done
 
     if [[ -z "$helper" ]]; then
@@ -121,11 +133,17 @@ backup_conflicts() {
     # Whole app folders in ~/.config, single files everywhere else
     for src in "$REPO_DIR"/home/.config/*; do
         rel="${src#"$REPO_DIR"/home/}"
-        if in_the_way "$HOME/$rel"; then backup "$HOME/$rel"; found=true; fi
+        if in_the_way "$HOME/$rel"; then
+            backup "$HOME/$rel"
+            found=true
+        fi
     done
     while IFS= read -r -d '' src; do
         rel="${src#"$REPO_DIR"/home/}"
-        if in_the_way "$HOME/$rel"; then backup "$HOME/$rel"; found=true; fi
+        if in_the_way "$HOME/$rel"; then
+            backup "$HOME/$rel"
+            found=true
+        fi
     done < <(find "$REPO_DIR/home" -path "$REPO_DIR/home/.config" -prune -o -type f -print0)
 
     if $found; then
@@ -144,6 +162,12 @@ link_configs() {
     if [[ ! -e "$local_cfg" ]]; then
         info "Creating ~/.config/hypr/local.lua from the example (edit it for your monitor and keyboard)"
         run cp "$REPO_DIR/home/.config/hypr/local.lua.example" "$REPO_DIR/home/.config/hypr/local.lua"
+    fi
+
+    # Lint before each commit when working on the repo (see Makefile)
+    if [[ -d "$REPO_DIR/.git" ]]; then
+        info "Enabling the git hooks in .githooks/"
+        run git -C "$REPO_DIR" config core.hooksPath .githooks
     fi
 }
 

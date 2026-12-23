@@ -6,7 +6,9 @@ import Quickshell
 import "../theme"
 import "./modules"
 
+// qmllint disable uncreatable-type
 PanelWindow {
+    // qmllint enable uncreatable-type
     id: root
 
     anchors {
@@ -25,7 +27,9 @@ PanelWindow {
 
         Capsule {
             padding: 10
-            Workspaces { screen: root.screen }
+            Workspaces {
+                screen: root.screen
+            }
         }
 
         Island {}

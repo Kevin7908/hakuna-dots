@@ -1,0 +1,31 @@
+# Lints every push and pull request with the same `make lint` the git hook
+# runs, then checks that the installer still works with a dry run.
+name: Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - name: Install tools
+        run: |
+          pacman -Syu --noconfirm --needed git make sudo diffutils \
+            qt6-declarative quickshell shellcheck shfmt stylua
+
+      - uses: actions/checkout@v4
+
+      - name: make lint
+        run: make lint
+
+      - name: install.sh --dry-run
+        # The installer refuses to run as root, so use a normal user.
+        run: |
+          useradd -m tester
+          cp -r "$GITHUB_WORKSPACE" /home/tester/hakuna-dots
+          chown -R tester: /home/tester/hakuna-dots
+          sudo -u tester /home/tester/hakuna-dots/install.sh --dry-run

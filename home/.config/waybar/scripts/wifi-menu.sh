@@ -10,7 +10,7 @@ set -euo pipefail
 ROFI_THEME="$HOME/.config/rofi/type-2/style-15.rasi"
 
 notify() {
-    command -v notify-send >/dev/null && notify-send -a "Wi-Fi" "$1" "${2:-}" || true
+    command -v notify-send > /dev/null && notify-send -a "Wi-Fi" "$1" "${2:-}" || true
 }
 
 rofi_menu() {
@@ -26,11 +26,16 @@ ask_password() {
 
 signal_icon() {
     local s=$1
-    if   (( s >= 80 )); then echo "󰤨"
-    elif (( s >= 60 )); then echo "󰤥"
-    elif (( s >= 40 )); then echo "󰤢"
-    elif (( s >= 20 )); then echo "󰤟"
-    else                     echo "󰤯"
+    if ((s >= 80)); then
+        echo "󰤨"
+    elif ((s >= 60)); then
+        echo "󰤥"
+    elif ((s >= 40)); then
+        echo "󰤢"
+    elif ((s >= 20)); then
+        echo "󰤟"
+    else
+        echo "󰤯"
     fi
 }
 
@@ -49,8 +54,8 @@ fi
 # Fields: IN-USE:SIGNAL:SECURITY:SSID (-e no: SSID goes last so ':' in it is safe)
 # Keep the strongest access point per SSID and skip hidden networks.
 mapfile -t networks < <(
-    nmcli -e no -t -f IN-USE,SIGNAL,SECURITY,SSID dev wifi list --rescan auto |
-        awk -F: '{ ssid = $0; sub(/^([^:]*:){3}/, "", ssid)
+    nmcli -e no -t -f IN-USE,SIGNAL,SECURITY,SSID dev wifi list --rescan auto \
+        | awk -F: '{ ssid = $0; sub(/^([^:]*:){3}/, "", ssid)
                    if (ssid != "" && !seen[ssid]++) print }'
 )
 
@@ -60,8 +65,10 @@ secures=("")
 for line in "${networks[@]}"; do
     IFS=: read -r in_use signal security _ <<< "$line"
     ssid=${line#*:*:*:}
-    lock=""; [[ -n "$security" && "$security" != "--" ]] && lock=" 󰌾"
-    mark=""; [[ "$in_use" == "*" ]] && mark="  (conectado)"
+    lock=""
+    [[ -n "$security" && "$security" != "--" ]] && lock=" 󰌾"
+    mark=""
+    [[ "$in_use" == "*" ]] && mark="  (conectado)"
     entries+=("$(signal_icon "$signal")  ${ssid}${lock}${mark}")
     ssids+=("$ssid")
     secures+=("$lock")
@@ -70,7 +77,7 @@ done
 choice=$(printf '%s\n' "${entries[@]}" | rofi_menu "Wi-Fi") || exit 0
 [[ -z "$choice" ]] && exit 0
 
-if (( choice == 0 )); then
+if ((choice == 0)); then
     nmcli radio wifi off
     exit 0
 fi
@@ -78,8 +85,8 @@ fi
 ssid=${ssids[choice]}
 
 # Saved network: reuse its profile and stored password
-if nmcli -g NAME connection show | grep -Fxq -- "$ssid"; then
-    if nmcli connection up id "$ssid" >/dev/null 2>&1; then
+if grep -Fxq -- "$ssid" < <(nmcli -g NAME connection show); then
+    if nmcli connection up id "$ssid" > /dev/null 2>&1; then
         notify "Conectado" "$ssid"
     else
         notify "No se pudo conectar" "$ssid"
@@ -97,10 +104,10 @@ else
     result=$(nmcli dev wifi connect "$ssid" 2>&1) || true
 fi
 
-if nmcli -t -f ACTIVE,NAME connection show | grep -Fxq -- "yes:$ssid"; then
+if grep -Fxq -- "yes:$ssid" < <(nmcli -t -f ACTIVE,NAME connection show); then
     notify "Conectado" "$ssid"
 else
     # Remove the profile a wrong password leaves behind, so it asks again next time
-    nmcli connection delete id "$ssid" >/dev/null 2>&1 || true
+    nmcli connection delete id "$ssid" > /dev/null 2>&1 || true
     notify "No se pudo conectar" "${result:-$ssid}"
 fi

@@ -91,6 +91,18 @@ See [`local.lua.example`](home/.config/hypr/local.lua.example).
 | `SUPER + M` | Exit Hyprland |
 | `F6` | Screenshot of an area |
 
+## Development
+
+`make lint` checks every QML, shell and Lua file (qmllint, qmlformat, shellcheck,
+shfmt, stylua) without changing anything; `make fmt` formats them in place.
+The same check runs before each commit (`.githooks/pre-commit`, enabled by
+`install.sh` or `make hooks`) and on GitHub Actions for every push.
+
+```bash
+sudo pacman -S --needed make shellcheck shfmt stylua   # qt6-declarative comes with quickshell
+make lint
+```
+
 ## Roadmap
 
 - [ ] Hakuna palette (from the cats photo) applied everywhere

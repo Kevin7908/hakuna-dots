@@ -12,3 +12,6 @@ home/.config/nvim/.netrwhist
 
 # Machine-specific overrides (see home/.config/hypr/local.lua.example)
 home/.config/hypr/local.lua
+
+# Quickshell rewrites it with paths of this machine (for qmlls)
+home/.config/quickshell/.qmlls.ini

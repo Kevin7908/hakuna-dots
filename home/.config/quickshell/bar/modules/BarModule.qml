@@ -10,8 +10,8 @@ Item {
     property string label: ""
     property color iconColor: Theme.text
 
-    signal clicked()
-    signal rightClicked()
+    signal clicked
+    signal rightClicked
     signal scrolled(int steps)
 
     implicitWidth: row.implicitWidth
@@ -31,7 +31,9 @@ Item {
             font.pixelSize: Theme.iconSize
 
             Behavior on color {
-                ColorAnimation { duration: Theme.durationFast }
+                ColorAnimation {
+                    duration: Theme.durationFast
+                }
             }
         }
 
