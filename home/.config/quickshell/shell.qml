@@ -48,19 +48,29 @@ ShellRoot {
         }
     }
 
-    // The wallpaper selector exists only while it is open, on one screen.
+    // The full-screen panels exist only while they are open, on one screen.
     Variants {
         model: Quickshell.screens
 
-        LazyLoader {
-            id: selectorLoader
+        Scope {
+            id: fullScreen
 
             required property ShellScreen modelData
 
-            active: Panels.isOpen("wallpapers", modelData.name)
+            LazyLoader {
+                active: Panels.isOpen("wallpapers", fullScreen.modelData.name)
 
-            WallpaperSelector {
-                screen: selectorLoader.modelData
+                WallpaperSelector {
+                    screen: fullScreen.modelData
+                }
+            }
+
+            LazyLoader {
+                active: Panels.isOpen("power", fullScreen.modelData.name)
+
+                PowerMenu {
+                    screen: fullScreen.modelData
+                }
             }
         }
     }

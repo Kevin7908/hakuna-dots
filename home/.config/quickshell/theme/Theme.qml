@@ -40,6 +40,15 @@ Singleton {
     readonly property color tintZimba: "#5fa898"
     readonly property color tint: theme === "zimba" ? tintZimba : tintTimon // decoration only
 
+    // Power menu: the dark that covers the desktop, and Zimba's eyes in it.
+    readonly property color night: "#0a0908"
+    readonly property color eyeRim: "#060505"
+    readonly property color eyeLine: "#a08a68"
+    readonly property color eyeMoss: "#6f8f4a"
+    readonly property color eyeGold: "#d9a544"
+    readonly property color eyeGlow: "#f3dd92"
+    readonly property color eyeGlint: "#fffdf0"
+
     // ── Spacing and radii (logical px) ──────────────────────────────────────
     readonly property int space2: 2
     readonly property int space4: 4
@@ -105,6 +114,7 @@ Singleton {
     // ── Motion (0 with reduceMotion) ────────────────────────────────────────
     readonly property int durFast: reduceMotion ? 0 : 150      // colour, opacity
     readonly property int durMedium: reduceMotion ? 0 : 280    // size, shape
+    readonly property int durDim: reduceMotion ? 0 : 600       // the desktop going dark
     readonly property int delayContent: reduceMotion ? 0 : 180 // island content after the shape
     readonly property int delayHoverOpen: reduceMotion ? 0 : 80
     readonly property int delayHoverClose: reduceMotion ? 0 : 250

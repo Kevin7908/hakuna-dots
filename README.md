@@ -14,6 +14,7 @@ Its palette comes from them: ink black, ginger orange, cream and the yellow-gree
 | Window manager | [Hyprland](https://hypr.land) (Lua config, scrolling layout) |
 | Bar | [Quickshell](https://quickshell.org) (own config, layout inspired by [impasto](https://github.com/andreumassanet/impasto)) |
 | Launcher and menus | [rofi](https://github.com/davatorium/rofi) |
+| Lock screen | [hyprlock](https://github.com/hyprwm/hyprlock) |
 | Terminal | [kitty](https://sw.kovidgoyal.net/kitty/) |
 | Editor | [Neovim](https://neovim.io) (built by hand, `vim.pack`) |
 | Wallpaper | [awww](https://github.com/LGFae/awww) |
@@ -47,7 +48,7 @@ hakuna-dots/
 ### Quickshell layout
 
 - `services/`: singletons that talk to the system (`NetworkState`, `Audio`,
-  `Battery`, `BluetoothState`, `PowerMode`, `Wallpapers`) plus `Panels`, which
+  `Battery`, `BluetoothState`, `PowerMode`, `Power`, `Wallpapers`) plus `Panels`, which
   panel is open. They hold state and actions; the
   bar and the panels read them, so each piece of logic lives in one place.
 - `bar/` and its `modules/`: only drawing. A module picks an icon and colour
@@ -55,7 +56,7 @@ hakuna-dots/
 - `components/`: pieces reused by the bar and the panels (`Capsule`, `Pill`,
   `Toggle`, `SignalBars`, ...).
 - `panels/`: the Wi-Fi panel (drops down in a box under the island) and the wallpaper
-  selector (its own full-screen window, created only while open).
+  selector and the power menu (full-screen windows, created only while open).
 - `theme/Theme.qml`: colours, sizes and motion.
 
 Quickshell turns each folder into a module, so files import
@@ -113,12 +114,16 @@ See [`local.lua.example`](home/.config/hypr/local.lua.example).
 | `SUPER + S` / `SUPER + SHIFT + S` | Toggle scratchpad / move window to it |
 | `SUPER + wheel` | Next / previous workspace |
 | `SUPER + left / right drag` | Move / resize window |
-| `SUPER + M` | Exit Hyprland |
+| `SUPER + M` | Power menu (also the last icon of the bar) |
 | `F6` | Screenshot of an area (file + clipboard) |
 | Volume, mic, brightness and media keys | What they say |
 
 Inside the wallpaper selector: `← →` or the wheel to move, `Enter` or a double
 click to apply, `R` for a random one, `Esc` or a click outside to close.
+
+Inside the power menu: arrows and `Enter`, the mouse, or the letter of each action;
+`Esc` goes back. While pacman is running, Timón guards restart and shutdown: hold
+`Enter` or the click to do it anyway.
 
 ## Development
 
@@ -152,6 +157,7 @@ change starts from `dev` in its own branch (`feat/...`, `fix/...`, `chore/...`).
 - [x] Translucent kitty
 - [ ] Neovim as a full IDE (in progress, stage by stage)
 - [x] Wi-Fi panel under the island
+- [x] Power menu with Zimba's eyes
 
 ## Credits
 

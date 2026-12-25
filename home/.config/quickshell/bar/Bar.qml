@@ -84,5 +84,10 @@ PanelWindow {
         VolumeModule {}
 
         BatteryModule {}
+
+        PowerModule {
+            active: Panels.isOpen("power", root.screenName)
+            onClicked: Panels.toggle("power", root.screenName)
+        }
     }
 }
