@@ -124,14 +124,22 @@ click to apply, `R` for a random one, `Esc` or a click outside to close.
 
 `make lint` checks every QML, shell and Lua file (qmllint, qmlformat, shellcheck,
 shfmt, stylua) without changing anything; `make fmt` formats them in place.
-It also fails when a file has more than 400 lines: split it into smaller pieces.
 The same check runs before each commit (`.githooks/pre-commit`, enabled by
 `install.sh` or `make hooks`) and on GitHub Actions for every push.
 
 ```bash
-sudo pacman -S --needed make shellcheck shfmt stylua   # qt6-declarative comes with quickshell
+sudo pacman -S --needed make shellcheck shfmt stylua python   # qt6-declarative comes with quickshell
 make lint
 ```
+
+Two rules, also checked by `make lint`:
+
+- **400 lines per file at most.** Split a longer one into smaller pieces.
+- **Reuse before writing.** Look in `components/`, `services/` and `theme/` first.
+  If something is needed twice, move it there and use it from both places.
+  The check fails on 8 equal lines in two places, or a hex colour in QML
+  outside `Theme.qml`. A justified exception has `lint-reuse: allow` in a
+  comment on the line above.
 
 Branches: `main` is what people install, `dev` collects finished work, and each
 change starts from `dev` in its own branch (`feat/...`, `fix/...`, `chore/...`).

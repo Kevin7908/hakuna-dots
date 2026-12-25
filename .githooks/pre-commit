@@ -6,7 +6,7 @@
 set -euo pipefail
 
 missing=()
-for tool in make shellcheck shfmt stylua /usr/lib/qt6/bin/qmllint; do
+for tool in make shellcheck shfmt stylua python3 /usr/lib/qt6/bin/qmllint; do
     command -v "$tool" > /dev/null || missing+=("$tool")
 done
 if ((${#missing[@]})); then

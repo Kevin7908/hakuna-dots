@@ -7,6 +7,8 @@ import Qt.labs.folderlistmodel
 import Quickshell
 import Quickshell.Io
 
+import qs.theme
+
 Singleton {
     id: root
 
@@ -34,11 +36,11 @@ Singleton {
     readonly property color tint: {
         const name = root.current.toLowerCase()
         if (name.includes("timon"))
-            return "#d4a76a"
+            return Theme.tintTimon
         if (name.includes("zimba"))
-            return "#5fa898"
+            return Theme.tintZimba
         const fromWallust = tintView.text().trim()
-        return /^#[0-9a-f]{6}$/i.test(fromWallust) ? fromWallust : "#d4a76a"
+        return /^#[0-9a-f]{6}$/i.test(fromWallust) ? fromWallust : Theme.tintTimon
     }
 
     // Apply `path` at once. The selector draws its own transition on top,

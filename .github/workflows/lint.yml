@@ -15,7 +15,7 @@ jobs:
       - name: Install tools
         run: |
           pacman -Syu --noconfirm --needed git make sudo diffutils \
-            qt6-declarative quickshell shellcheck shfmt stylua
+            qt6-declarative quickshell shellcheck shfmt stylua python
 
       - uses: actions/checkout@v4
 

@@ -36,7 +36,9 @@ Singleton {
     readonly property color warningSoft: "#2b2211"
     readonly property color critical: "#e0533a"
     readonly property color criticalSoft: "#301813"
-    readonly property color tint: theme === "zimba" ? "#5fa898" : "#d4a76a" // decoration only
+    readonly property color tintTimon: "#d4a76a"
+    readonly property color tintZimba: "#5fa898"
+    readonly property color tint: theme === "zimba" ? tintZimba : tintTimon // decoration only
 
     // ── Spacing and radii (logical px) ──────────────────────────────────────
     readonly property int space2: 2
