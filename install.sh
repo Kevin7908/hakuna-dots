@@ -17,7 +17,7 @@ SKIP_PACKAGES=false
 # Official repositories
 PACMAN_PKGS=(
     # Core
-    hyprland stow git
+    hyprland hyprlock stow git
     # Apps
     kitty rofi neovim btop cava dolphin
     # Shell (bar, dynamic island and panels)
