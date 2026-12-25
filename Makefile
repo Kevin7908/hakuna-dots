@@ -10,15 +10,16 @@ QS_DIR      := home/.config/quickshell
 QML_FILES    = $(shell find $(QS_DIR) -name '*.qml' | sort)
 SH_FILES     = $(shell grep -rlE '^.!.*\b(ba)?sh\b' home scripts .githooks install.sh | sort)
 LUA_DIRS    := home/.config
+MAX_LINES   ?= 400
 SHFMT_FLAGS := -i 4 -ci -bn -sr
 
 .DEFAULT_GOAL := help
-.PHONY: help lint fmt lint-qml lint-sh lint-lua fmt-qml fmt-sh fmt-lua hooks
+.PHONY: help lint fmt lint-qml lint-sh lint-lua lint-length fmt-qml fmt-sh fmt-lua hooks
 
 help: ## Show this list
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{ printf "  %-10s %s\n", $$1, $$2 }'
 
-lint: lint-qml lint-sh lint-lua ## Check everything (formatting included), change nothing
+lint: lint-qml lint-sh lint-lua lint-length ## Check everything (formatting included), change nothing
 
 fmt: fmt-qml fmt-sh fmt-lua ## Format every file in place
 
@@ -37,6 +38,10 @@ lint-sh:
 lint-lua:
 	@echo ":: Lua"
 	@stylua --check $(LUA_DIRS)
+
+lint-length: ## Fail if a file has more than MAX_LINES lines
+	@echo ":: Length"
+	@MAX_LINES=$(MAX_LINES) scripts/lint-length.sh
 
 fmt-qml:
 	@$(QMLFORMAT) -i $(QML_FILES)

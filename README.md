@@ -124,6 +124,7 @@ click to apply, `R` for a random one, `Esc` or a click outside to close.
 
 `make lint` checks every QML, shell and Lua file (qmllint, qmlformat, shellcheck,
 shfmt, stylua) without changing anything; `make fmt` formats them in place.
+It also fails when a file has more than 400 lines: split it into smaller pieces.
 The same check runs before each commit (`.githooks/pre-commit`, enabled by
 `install.sh` or `make hooks`) and on GitHub Actions for every push.
 
@@ -131,6 +132,9 @@ The same check runs before each commit (`.githooks/pre-commit`, enabled by
 sudo pacman -S --needed make shellcheck shfmt stylua   # qt6-declarative comes with quickshell
 make lint
 ```
+
+Branches: `main` is what people install, `dev` collects finished work, and each
+change starts from `dev` in its own branch (`feat/...`, `fix/...`, `chore/...`).
 
 ## Roadmap
 
