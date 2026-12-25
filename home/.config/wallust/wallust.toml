@@ -1,0 +1,10 @@
+# wallust: colours from the wallpaper. The selector (Quickshell) runs
+# `wallust run <image>` after applying a wallpaper; for now only the island's
+# tint comes from here, the Hakuna base colours stay fixed.
+backend = "fastresize"
+color_space = "lch"
+palette = "dark16"
+check_contrast = true
+
+[templates]
+hakuna-tint = { template = "tint.txt", target = "~/.cache/hakuna/tint.txt" }

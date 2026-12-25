@@ -49,6 +49,22 @@ Singleton {
         return raw > 1 ? raw / 100 : raw
     }
 
+    // Signal as 1–4 bars for a visible network.
+    function barsOf(network: WifiNetwork): int {
+        return Math.max(1, Math.min(4, Math.round(root.signalOf(network) * 4)))
+    }
+
+    // Ask NetworkManager for a fresh scan (only while scanning is on).
+    function rescan(): void {
+        if (!root.wifi || !root.scanning)
+            return
+        root.wifi.scannerEnabled = false
+        Qt.callLater(() => {
+            if (root.wifi)
+                root.wifi.scannerEnabled = root.scanning
+        })
+    }
+
     function isSecured(network: WifiNetwork): bool {
         // qmllint disable unresolved-type
         return network !== null && network.security !== WifiSecurityType.Open && network.security !== WifiSecurityType.Unknown

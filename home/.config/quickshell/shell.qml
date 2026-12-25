@@ -7,8 +7,14 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Io
+// Quickshell.Hyprland keeps its types inside the plugin, out of the linter's reach.
+// qmllint disable import unqualified
+import Quickshell.Hyprland
+// qmllint enable import unqualified
 
 import qs.bar
+import qs.panels
+import qs.services
 
 ShellRoot {
     id: root
@@ -20,12 +26,55 @@ ShellRoot {
     Variants {
         model: Quickshell.screens
 
-        Bar {
-            required property var modelData
+        Scope {
+            id: perScreen
 
-            screen: modelData
-            // Hidden, the bar gives its space back and the windows grow into it.
-            visible: !root.barHidden
+            required property ShellScreen modelData
+
+            Bar {
+                id: bar
+
+                screen: perScreen.modelData
+                screenName: perScreen.modelData.name
+                // Hidden, the bar gives its space back and the windows grow into it.
+                visible: !root.barHidden
+            }
+
+            PanelDrop {
+                screen: perScreen.modelData
+                screenName: perScreen.modelData.name
+                bar: bar
+            }
+        }
+    }
+
+    // The wallpaper selector exists only while it is open, on one screen.
+    Variants {
+        model: Quickshell.screens
+
+        LazyLoader {
+            id: selectorLoader
+
+            required property ShellScreen modelData
+
+            active: Panels.isOpen("wallpapers", modelData.name)
+
+            WallpaperSelector {
+                screen: selectorLoader.modelData
+            }
+        }
+    }
+
+    // `qs ipc call panels toggle wifi` opens a panel on the focused screen.
+    IpcHandler {
+        target: "panels"
+
+        function toggle(name: string): void {
+            Panels.toggle(name, Hyprland.focusedMonitor?.name ?? "")
+        }
+
+        function close(): void {
+            Panels.close()
         }
     }
 

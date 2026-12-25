@@ -33,7 +33,8 @@ hakuna-dots/
 └── home/
     ├── .config/
     │   ├── hypr/               # hyprland.lua, modules/*.lua, local.lua.example
-    │   ├── quickshell/         # shell.qml, theme/, services/, components/, bar/
+    │   ├── quickshell/         # shell.qml, theme/, services/, components/, bar/, panels/
+    │   ├── wallust/            # colours from the wallpaper (run on each change)
     │   ├── rofi/
     │   ├── kitty/
     │   ├── nvim/
@@ -46,11 +47,15 @@ hakuna-dots/
 ### Quickshell layout
 
 - `services/`: singletons that talk to the system (`NetworkState`, `Audio`,
-  `Battery`, `BluetoothState`, `PowerMode`). They hold state and actions; the
+  `Battery`, `BluetoothState`, `PowerMode`, `Wallpapers`) plus `Panels`, which
+  panel is open. They hold state and actions; the
   bar and the panels read them, so each piece of logic lives in one place.
 - `bar/` and its `modules/`: only drawing. A module picks an icon and colour
   from a service and calls its actions on click.
-- `components/`: pieces reused by the bar and the panels (`Capsule`, ...).
+- `components/`: pieces reused by the bar and the panels (`Capsule`, `Pill`,
+  `Toggle`, `SignalBars`, ...).
+- `panels/`: the Wi-Fi panel (drops down in a box under the island) and the wallpaper
+  selector (its own full-screen window, created only while open).
 - `theme/Theme.qml`: colours, sizes and motion.
 
 Quickshell turns each folder into a module, so files import
@@ -95,6 +100,9 @@ See [`local.lua.example`](home/.config/hypr/local.lua.example).
 | `SUPER + G` | App launcher (rofi) |
 | `SUPER + E` | File manager |
 | `SUPER + V` | Toggle floating |
+| `SUPER + P` | Pseudo-tile |
+| `SUPER + W` | Wallpaper selector |
+| `SUPER + N` | Wi-Fi panel (also a click on the Wi-Fi icon) |
 | `SUPER + B` | Show / hide the bar |
 | `SUPER + R` | Restart the bar (Quickshell) |
 | `SUPER + ←/→/↑/↓` | Move focus |
@@ -102,9 +110,15 @@ See [`local.lua.example`](home/.config/hypr/local.lua.example).
 | `SUPER + ALT + C` | Column: cycle preset widths |
 | `SUPER + 1…0` | Go to workspace |
 | `SUPER + SHIFT + 1…0` | Move window to workspace |
-| `SUPER + S` | Toggle scratchpad |
+| `SUPER + S` / `SUPER + SHIFT + S` | Toggle scratchpad / move window to it |
+| `SUPER + wheel` | Next / previous workspace |
+| `SUPER + left / right drag` | Move / resize window |
 | `SUPER + M` | Exit Hyprland |
-| `F6` | Screenshot of an area |
+| `F6` | Screenshot of an area (file + clipboard) |
+| Volume, mic, brightness and media keys | What they say |
+
+Inside the wallpaper selector: `← →` or the wheel to move, `Enter` or a double
+click to apply, `R` for a random one, `Esc` or a click outside to close.
 
 ## Development
 
@@ -122,10 +136,10 @@ make lint
 
 - [ ] Hakuna palette (from the cats photo) applied everywhere
 - [x] Quickshell bar with an "island" in the center
-- [ ] Wallpaper-based colors with wallust
-- [ ] Translucent kitty
+- [x] Wallpaper selector
+- [x] Translucent kitty
 - [ ] Neovim as a full IDE (in progress, stage by stage)
-- [ ] Dynamic island and panels with Quickshell
+- [x] Wi-Fi panel under the island
 
 ## Credits
 

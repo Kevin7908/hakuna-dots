@@ -9,6 +9,8 @@ Item {
     property string icon: ""
     property string label: ""
     property color iconColor: Theme.text
+    // Painted ginger while the panel it opened is showing.
+    property bool active: false
 
     signal clicked
     signal rightClicked
@@ -26,7 +28,7 @@ Item {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             text: root.icon
-            color: mouse.containsMouse ? Theme.accent : root.iconColor
+            color: root.active || mouse.containsMouse ? Theme.accent : root.iconColor
             font.family: Theme.fontFamily
             font.pixelSize: Theme.iconSize
 

@@ -1,4 +1,5 @@
-// Network state. Click opens the Wi-Fi menu, right click the connection editor.
+// Network state. Click opens the Wi-Fi panel under the island (wired in
+// Bar.qml), right click the connection editor.
 import QtQuick
 import Quickshell
 
@@ -6,11 +7,6 @@ import qs.services
 import qs.theme
 
 BarModule {
-    id: root
-
-    // rofi + nmcli menu; the Wi-Fi panel in the island replaces it.
-    readonly property string wifiMenu: Quickshell.shellDir + "/scripts/wifi-menu.sh"
-
     icon: {
         if (NetworkState.wiredUp)
             return String.fromCodePoint(0xF0200)
@@ -22,6 +18,5 @@ BarModule {
     }
     iconColor: NetworkState.wiredUp || NetworkState.wifiUp ? Theme.text : Theme.textMuted
 
-    onClicked: Quickshell.execDetached([root.wifiMenu])
     onRightClicked: Quickshell.execDetached(["nm-connection-editor"])
 }

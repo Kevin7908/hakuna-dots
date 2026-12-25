@@ -30,6 +30,16 @@ hl.bind(
     { description = "Quickshell: show / hide the bar" }
 )
 hl.bind(mainMod .. " + G", hl.dsp.exec_cmd(menu))
+hl.bind(
+    mainMod .. " + W",
+    hl.dsp.exec_cmd("qs ipc call panels toggle wallpapers"),
+    { description = "Quickshell: wallpaper selector" }
+)
+hl.bind(
+    mainMod .. " + N",
+    hl.dsp.exec_cmd("qs ipc call panels toggle wifi"),
+    { description = "Quickshell: Wi-Fi panel" }
+)
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 
 -- Move focus with mainMod + arrow keys

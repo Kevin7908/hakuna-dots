@@ -34,7 +34,7 @@ PACMAN_PKGS=(
 )
 
 # AUR (installed with yay or paru when there is anything listed)
-AUR_PKGS=()
+AUR_PKGS=(wallust)
 
 # ---------------------------------------------------------------------------
 
